@@ -1,0 +1,13 @@
+# Entorno virtual - NO SUBIR
+venv/
+env/
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# Configuración
+.env
+.DS_Store
+.vscode/

@@ -1,0 +1,32 @@
+# ================================================================
+# requirements.txt — Lista de dependencias del proyecto
+# ================================================================
+# Este archivo le dice a Python qué librerías externas necesita
+# instalar para que la aplicación funcione.
+#
+# Para instalar todo de una vez, ejecuta en tu terminal:
+#   pip install -r requirements.txt
+# ================================================================
+
+# Flask — El framework web que convierte Python en un servidor web.
+# Recibe peticiones HTTP (GET, POST, etc.) y devuelve respuestas.
+flask==3.0.3
+
+# flask-cors — Permite que tu HTML (que corre en el navegador)
+# pueda comunicarse con el servidor Flask aunque estén en dominios
+# o puertos distintos. Sin esto, el navegador bloquea las peticiones.
+flask-cors==4.0.1
+
+# psycopg2-binary — El "conector" entre Python y PostgreSQL.
+# Es el driver que permite ejecutar consultas SQL desde Python.
+psycopg2-binary==2.9.9
+
+# python-dotenv — Lee el archivo .env y convierte su contenido
+# en variables de entorno. Así mantienes las credenciales
+# de la base de datos fuera del código fuente.
+python-dotenv==1.0.1
+
+# gunicorn — Un servidor web de producción para Python.
+# Flask trae su propio servidor, pero solo para desarrollo.
+# Render.com (el hosting) usa gunicorn para servir la app en producción.
+gunicorn==22.0.0

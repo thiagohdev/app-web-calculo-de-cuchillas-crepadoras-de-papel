@@ -1,0 +1,27 @@
+# ================================================================
+# render.yaml — Configuración de despliegue en Render.com
+# ================================================================
+# Este archivo le dice a Render.com cómo debe construir y
+# ejecutar tu aplicación en la nube.
+#
+# Render.com leerá este archivo automáticamente cuando conectes
+# tu repositorio de GitHub.
+# ================================================================
+
+services:
+  - type: web                        # Tipo de servicio: servidor web
+    name: crepcalc-api               # Nombre que verás en el panel de Render
+    runtime: python                  # Lenguaje de programación
+    buildCommand: pip install -r requirements.txt   # Comando para instalar dependencias
+    startCommand: gunicorn app:app   # Comando para iniciar el servidor en producción
+    #                ^    ^
+    #                |    |__ el objeto 'app' dentro del archivo app.py
+    #                |_______ el archivo app.py
+
+    envVars:                         # Variables de entorno en producción
+      - key: DATABASE_URL
+        sync: false                  # sync:false = debes ingresarla manualmente en Render
+      - key: SECRET_KEY
+        generateValue: true          # Render genera una clave aleatoria automáticamente
+      - key: FLASK_ENV
+        value: production
